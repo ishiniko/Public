@@ -126,7 +126,6 @@ section{position:relative;z-index:2}
 .came #done{opacity:1;transform:none}
 #doneTxt{font-family:'Oswald';font-weight:300;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.75rem,2vw,1rem);color:rgba(244,239,230,.75);line-height:1.7}
 .lv{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(2.2rem,8vw,4.5rem);line-height:1.05;background:linear-gradient(180deg,#fff1c1,#e6c36a 60%,#a67c1f);-webkit-background-clip:text;background-clip:text;color:transparent}
-#notify{display:inline-block;margin-top:.4rem;color:var(--gold);font-family:'Oswald';letter-spacing:.3em;text-transform:uppercase;font-size:.72rem}
 .foot{position:absolute;bottom:4vh;font-family:'Oswald';font-weight:300;letter-spacing:.4em;text-transform:uppercase;font-size:.65rem;color:rgba(244,239,230,.4)}
 
 #wings{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
@@ -190,7 +189,7 @@ section{position:relative;z-index:2}
     <div class="unit" data-u="seconds"><div class="digits"></div><div class="lab">секунд</div></div>
   </div>
   <div class="meta" data-rv>
-    <div><small>Когда</small><b id="when">Завтра</b><span id="whenSub">11:00</span></div>
+    <div><small>Когда</small><b id="when">Завтра</b><span id="whenSub">12:00</span></div>
     <div><small>Где</small><b>КПП №4</b><span>буду ждать тебя там</span></div>
   </div>
 </section>
@@ -224,7 +223,6 @@ section{position:relative;z-index:2}
   <div id="done">
     <div id="doneTxt"></div>
     <div class="lv">Люблю тебя, моя бусинка&nbsp;♥</div>
-    <a id="notify" href="#" hidden>Написать «Я приду» ↗</a>
   </div>
   <div class="foot">С любовью ♥</div>
 </section>
@@ -236,8 +234,7 @@ section{position:relative;z-index:2}
 (()=>{
 'use strict';
 /* ====== НАСТРОЙКИ ====== */
-const TARGET = new Date(2026, 11, 6, 11, 0, 0);  // 6 декабря 2026, 11:00 (по времени устройства)
-const NOTIFY_URL = '';   // например 'https://t.me/твой_ник?text=Я%20приду%20✦'
+const TARGET = new Date(2026, 11, 6, 12, 0, 0);  // 6 декабря 2026, 12:00 (по времени устройства)
 const MUSIC_URL = '';    // например 'music.mp3'. Пусто = музыка синтезируется в браузере
 /* ======================= */
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -466,7 +463,7 @@ function riser(){
 /* ====== «Я приду» ====== */
 const KEY='dasha-rsvp';let came=false;
 function setCame(){came=true;document.body.classList.add('came');
-  if(NOTIFY_URL){const a=$('#notify');a.href=NOTIFY_URL;a.hidden=false;}}
+}
 try{if(localStorage.getItem(KEY))setCame();}catch(e){}
 $('#come').addEventListener('click',()=>{
   if(came)return;setCame();
