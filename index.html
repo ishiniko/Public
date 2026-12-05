@@ -460,6 +460,18 @@ function riser(){
   G.to(d,{x:x+(Math.random()-.5)*160,rotation:(Math.random()-.5)*30,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:6});
 }
 
+function launch(bx,by){
+  const n=innerWidth<700?16:24;
+  for(let i=0;i<n;i++){
+    const sz=30+Math.random()*34,d=mk(sz),tx=bx-sz/2+(Math.random()-.5)*innerWidth*.9;
+    G.set(d,{x:bx-sz/2,y:by-sz/2,scale:.2,rotation:0,opacity:1});
+    const dur=2.6+Math.random()*2;
+    G.to(d,{y:-sz-60,duration:dur,ease:'power1.in',delay:i*.06});
+    G.to(d,{x:tx,rotation:(tx-bx)*.03,scale:1,duration:dur*.6,ease:'power2.out',delay:i*.06});
+    G.to(d,{opacity:0,duration:.6,delay:i*.06+dur-.6,onComplete:()=>{G.killTweensOf(d);d.remove()}});
+  }
+}
+
 /* ====== «Я приду» ====== */
 const KEY='dasha-rsvp';let came=false;
 function setCame(){came=true;document.body.classList.add('came');
@@ -469,6 +481,7 @@ $('#come').addEventListener('click',()=>{
   if(came)return;setCame();
   try{localStorage.setItem(KEY,'1')}catch(e){}
   const r=$('.heart').getBoundingClientRect(),hx=r.left+r.width/2,hy=r.top+r.height/2;
+  const br=$('#come').getBoundingClientRect(),bx=br.left+br.width/2,by=br.top+br.height/2;
   burst(hx,hy);
   setTimeout(()=>burst(innerWidth*.22,innerHeight*.55),260);
   setTimeout(()=>burst(innerWidth*.78,innerHeight*.55),480);
@@ -476,7 +489,9 @@ $('#come').addEventListener('click',()=>{
   Music.swell();
   if(hasG){
     G.fromTo('.heart',{scale:1},{scale:1.25,duration:.25,yoyo:true,repeat:3,ease:'power2.inOut'});
-    swarm(hx,hy);
+    launch(bx,by);
+    setTimeout(()=>launch(bx,by),900);
+    setTimeout(()=>swarm(bx,by),300);
     setTimeout(()=>{riser();setInterval(riser,900)},1500);
   }
 });
